@@ -1,6 +1,10 @@
-# From ViC, to ANT, and then to MrCAL
+# First ViC, then ANT, and finally MrCAL
 
 ## Vision Calorimeter for High-Energy Particle Detection
+
+<p align="left">
+<a href="https://arxiv.org/abs/2601.22097"><img src="https://img.shields.io/badge/arXiv-Paper-<color>"></a>
+</p>
 
 <div align=center><img src="./figures/vic_figure_1.png"></div>
 
@@ -13,6 +17,10 @@ Experiments demonstrate that ViC significantly outperforms conventional methods,
 This study underscores ViC's great potential as a reliable particle detector for high-energy physics.
 
 ## Anti-Neutron Transformer Pre-trained with Position Cloze Procedure for High-Energy Particle Detection
+
+<p align="left">
+<a href="https://doi.org/10.1016/j.patrec.2026.08.031"><img src="https://img.shields.io/badge/PRLetters-Paper-<color>"></a>
+</p>
 
 <div align=center><img src="./figures/ant_figure_2.png"></div>
 
@@ -27,14 +35,13 @@ Moreover, ANT realizes anti-neutron momentum regression using deep learning for 
 
 ## Learning physics-aligned representations for anti-neutron reconstruction in electromagnetic calorimeters
 
+<p align="left">
+<a href="https://arxiv.org/abs/2607.11139"><img src="https://img.shields.io/badge/arXiv-Paper-<color>"></a>
+</p>
+
 <div align=center><img src="./figures/mrcal_figure_1.PNG"></div>
 
-A long-standing limitation in GeV-scale accelerator experiments is the reconstruction of long-lived neutral hadrons in current electromagnetic calorimeters (ECALs), where hadron-nucleus interactions fall outside the detector's native response regime.
-In this study, we develop a physics-aligned representation approach for anti-neutron reconstruction using a large corpus of real collision data.
-Motivated by two distinct energy deposit patterns in ECALs, we introduce a mixed-representation calorimetric network (MrCAL) that integrates visual and sequential representation branches within a unified object-detection architecture.
-This architecture is able to infer particle identity, momentum direction, and momentum magnitude simultaneously.
-Our approach improves the precision of anti-neutron momentum-direction reconstruction by up to 96\% and, for the first time, enables direct measurement of momentum magnitude from ECAL information alone, achieving approximately 17\% resolution at 1 GeV/c.
-Extensive generalization tests across diverse kinematic and background conditions demonstrate robust performance, supporting experimental viability and broader implications for out-of-domain detector design and operation.
+A long-standing bottleneck in GeV-scale accelerator experiments lies in reconstructing long-lived neutral hadrons in conventional electromagnetic calorimeters (ECALs), where hadron--nucleus interactions fall outside the detector's native response regime. In this paper, we develop a physics-inspired representation approach for antineutron reconstruction using a large corpus of real collision data. Motivated by two distinct energy deposition patterns from the penetrating high energy antineutrons in ECALs, we propose a Mixed-representation Calorimetric Network (MrCAL) that integrates complementary visual and sequential representation branches within a unified object-detection architecture. This architecture jointly predicts particle identity, momentum direction, and momentum magnitude. Our approach improves the precision of antineutron momentum-direction reconstruction by up to 96% and, for the first time, enables direct measurement of momentum magnitude solely from ECAL readouts, achieving a momentum resolution of approximately 17% at 1 GeV/c. The model maintains robust performance through comprehensive generalization tests spanning a wide variety of physics processes and background environments. This work unlocks a novel measurement capability for legacy ECAL systems at large experimental facilities, broadening their scientific scope via innovative final-state neutral-hadron detection.
 
 ## Dataset
 
