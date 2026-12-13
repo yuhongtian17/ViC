@@ -220,25 +220,31 @@ conda activate openmmlab210p6b
 mkdir -p "/workspace/openmmlab210p6b/"
 cd "/workspace/openmmlab210p6b/"
 
-# ref: https://www.hiascend.com/document/detail/zh/Pytorch/60RC3/configandinstg/instg/insg_0001.html
-# Download PyTorch installation package
-wget https://download.pytorch.org/whl/cpu/torch-2.1.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
-# Download torch_npu plugin package
-wget https://gitee.com/ascend/pytorch/releases/download/v6.0.rc2-pytorch2.1.0/torch_npu-2.1.0.post6-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
-# Installation command
-pip3 install torch-2.1.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
-pip3 install torch_npu-2.1.0.post6-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+pip install pip==24.3.1 --index https://pypi.tuna.tsinghua.edu.cn/simple/
 
-# ref: https://pytorch.org/get-started/previous-versions/#v210
+# For Ascend 910B
+# ref: https://www.hiascend.com/document/detail/zh/Pytorch/60RC3/configandinstg/instg/insg_0001.html
+wget https://download.pytorch.org/whl/cpu/torch-2.1.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+wget https://gitee.com/ascend/pytorch/releases/download/v6.0.rc2-pytorch2.1.0/torch_npu-2.1.0.post6-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+pip install torch-2.1.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl --index https://pypi.tuna.tsinghua.edu.cn/simple/
+pip install torch_npu-2.1.0.post6-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl --index https://pypi.tuna.tsinghua.edu.cn/simple/
 pip install torchvision==0.16.0 --index https://pypi.tuna.tsinghua.edu.cn/simple/
 
+# For Ascend 910C
+# wget https://download-r2.pytorch.org/whl/cpu/torch-2.4.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+# wget https://gitee.com/ascend/pytorch/releases/download/v7.0.0.1-pytorch2.4.0/torch_npu-2.4.0.post5-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+# pip install torch-2.4.0-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl --index https://pypi.tuna.tsinghua.edu.cn/simple/
+# pip install torch_npu-2.4.0.post5-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl --index https://pypi.tuna.tsinghua.edu.cn/simple/
+# pip install torchvision==0.19.0 --index https://pypi.tuna.tsinghua.edu.cn/simple/
+
 # ref: https://gitee.com/ascend/MindSpeed
-git clone https://gitee.com/ascend/MindSpeed.git
-pip install -e MindSpeed
+# git clone https://gitee.com/ascend/MindSpeed.git
+# pip install -e MindSpeed
 
-pip install numpy==1.26.4 ninja==1.11.1.1 psutil==6.1.0 pandas libcst prettytable jedi
+pip install mmengine==0.10.5 --index https://pypi.tuna.tsinghua.edu.cn/simple/
 
-pip install mmengine==0.10.5
+pip install setuptools==78.1.1 numpy==1.26.4 ninja==1.11.1.1 psutil==6.1.0 transformers==4.37.1 matplotlib==3.9.3 opencv-python==4.10.0.84 cython==3.0.11 pandas libcst prettytable jedi decorator attrs absl-py --index https://pypi.tuna.tsinghua.edu.cn/simple/
+pip install yacs timm uproot openpyxl einops fvcore --index https://pypi.tuna.tsinghua.edu.cn/simple/
 
 # ref: https://mmcv.readthedocs.io/zh-cn/v2.0.1/get_started/build.html#npu-mmcv
 wget https://github.com/open-mmlab/mmcv/archive/refs/heads/main.zip -O mmcv-2.2.x.zip
@@ -261,6 +267,9 @@ unzip mmdetection-3.3.0.zip
 cd mmdetection-3.3.0/
 pip install -r requirements/build.txt
 pip install -v -e .
+
+pip uninstall opencv-python opencv-python-headless -y
+pip install opencv-python-headless==4.10.0.84 --index https://pypi.tuna.tsinghua.edu.cn/simple/
 
 # IMPORTANT: Change to mmcv_maximum_version='3.0.0' in ./mmdet/__init__.py
 # TRAIN

@@ -7,7 +7,7 @@ _base_ = [
     '../../_base_/default_runtime.py',
 ]
 
-# 继承 FP32 OptimWrapper，启动时省略 --amp。A100 同时关闭 TF32（原配置未指定）。
+# 继承 FP32 OptimWrapper，启动时省略 --amp。RTX 4090 同时关闭 TF32。
 os.environ['NVIDIA_TF32_OVERRIDE'] = '0'
 
 model = dict(
@@ -25,18 +25,14 @@ model = dict(
 # 基础配置 load_from=None；原微调实验在两个子模块中加载 work_dirs/selfsup_50x.pth。
 load_from = 'work_dirs/hepv2-selfsup-reg_1b/ssd_init.pth'
 
-# 8 卡，有效 batch = 8 × 单卡 batch × 累积次数 = 256。
-# 跑完至少两次 AdamW 更新再看峰值显存和吞吐。显存不足时 2 → 1，有余量时试 4、8。
-# 在此文件中改训练 batch_size，下面的累积次数和 warmup 会联动；单卡 batch 应能整除 32。
-train_dataloader = dict(batch_size=2)  # 原 64
+# 8 卡 RTX 4090，每次更新使用 8 × 32 = 256 个样本。若实测后调整单卡 batch，
+# 按新的全局 batch 手动换算学习率。沿用基础调度的 500 次迭代线性 warmup。
+train_dataloader = dict(batch_size=32)  # 原 64
 # 验证、测试的单卡 batch 按推理峰值显存独立调整，不影响训练有效 batch。
 val_dataloader = dict(batch_size=2)  # 原 64
 test_dataloader = dict(batch_size=val_dataloader['batch_size'])  # 原随验证取 64
 optim_wrapper = dict(
-    accumulative_counts=256 // (8 * train_dataloader['batch_size']),  # 原 1，现为 16
+    accumulative_counts=1,
     clip_grad=dict(max_norm=1.0),  # 原未裁剪
     paramwise_cfg=dict(num_layers=32, decay_rate=0.95),  # 原 12、0.7
-    optimizer=dict(lr=1e-4))  # 原 2e-3；保持有效 batch 为 256 时沿用此值
-
-# 原 warmup 为 500 次迭代（每次均更新参数）；梯度累积后仍覆盖 500 次参数更新。
-_base_.param_scheduler[0].end = 500 * optim_wrapper['accumulative_counts']  # 原 500
+    optimizer=dict(lr=1e-3))  # 原 8 × 64 对应 2e-3，按 2e-3 × 256 / 512 换算
